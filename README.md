@@ -1,0 +1,77 @@
+Yay 
+## Downloads
+- [Plex Media Server Download](https://www.plex.tv/media-server-downloads/?cat=computer&plat=windows)
+	- Don't run it in a docker container unless you're running Linux, apparently Plex+Docker+Windows don't get along
+	- My Plex process takes up 35MB of RAM while actively running and streaming I promise you will survive
+- [Jellyfin Downloads](https://jellyfin.org/downloads)
+	- Fully self-hosted, you own all your data, but more complex and possibly more resource intensive
+	- I will probably eventually switch to Jellyfin but eh, not yet
+- [qBittorrent Download](https://www.qbittorrent.org/download)
+	- Use settings > advanced > network interface to select your VPN interface so that way there is no chance of your real IP leaking during file transfer 
+	- I prefer using magnet links over downloading the torrents themselves because then I don't have to clear out my downloads folder as much
+- [Tailscale Download](https://tailscale.com/download)
+	- VPN to connect to home from wherever
+	- Does not encrypt public traffic, use only as a way to connect to home
+	- You can split-tunnel depending on what VPN you're using for public traffic
+		- Surfshark has the bypass feature for this, you just have to make sure you connect to Tailscale BEFORE Surfshark or it will get mad at you
+- [Sonarr Download](https://sonarr.tv/#download) and [Radarr Download](https://radarr.video/#download)
+	- You really don't super need this unless you're really wanting to automate the process
+	- I would recommend holding off on the -arr suite until you get your bearings
+- [SoulSeek](https://www.slsknet.org/news/)
+	- Unique P2P filesharing for music archiving, not really torrenting
+	- Definitely worth looking into but kind of daunting imo
+	- If it exists, SoulSeek has it, no matter how obscure the artist or song
+## Torrenting Links and Resources
+- [1337x](https://1337x.to/)
+	- TV, movies, music, all that shit
+- [Nyaa](https://nyaa.si/)
+	- Anime mainly
+- [EXT](https://ext.to/)
+	- Idk more TV and movies and shit
+- There are way more sites than these I just forget
+- [FMHY](https://fmhy.pages.dev/)
+- [r/Piracy](https://www.reddit.com/r/Piracy/)
+- [r/Trackers](https://www.reddit.com/r/trackers/)
+- [r/FREEMEDIAHECKYEAH](https://www.reddit.com/r/FREEMEDIAHECKYEAH/)
+- [r/Torrents](https://www.reddit.com/r/torrents/)
+- There are a million more idk just Google it
+## File Structure
+- Plex gets mad at you over file names
+- If you change the file names directly in file explorer, it will break the torrent seed
+	- Sonarr/Radarr can rename files for you using hard links so that way the seed doesn't break
+	- You can also change names within qBittorrent and it will change the names in the folders too
+	- If you don't care about seeding (fuck you by the way) then it's whatever, change the names yourself 
+- [Plex Movie Naming Convention](https://support.plex.tv/articles/naming-and-organizing-your-movie-media-files/)
+- [Plex TV Show Naming Convention](https://support.plex.tv/articles/naming-and-organizing-your-tv-show-files/)
+	- Do not try to circumvent the naming convention. You will fail. And if you ask for help trying to circumvent this, the community will atomize you and make you feel like shit.
+- Example filepath that Plex likes: ![[Pasted image 20250908212551.png]]
+- You can get away with SOME variation in file names, Plex is kinda smart sometimes
+- Whenever you add things to your library, you'll need to scan library files ![[Pasted image 20250908220424.png]]
+## VPN/Remote Connection
+- Mullvad is arguably the best VPN but I use Surfshark
+- Tailscale will connect you to home
+- Depending on what router you have, you can install Tailscale on it from the UI so you always have direct access 
+	- You might be able to install it via SSH too but I'm not sure
+	- I have the [Flint 2](https://www.gl-inet.com/products/gl-mt6000/) router and I love her sm she's amazing
+- Configure [WakeOnLAN](https://wol.aquilatech.com/help/command-line/) on your server so you can turn it on from wherever
+	- [This article](https://www.windowscentral.com/software-apps/windows-11/how-to-enable-wake-on-lan-on-windows-11) talks about configuring it for Windows 11, but obviously I cannot confirm or deny if it's accurate
+	- You may need to check your BIOS settings to ensure it's enabled but if not it's only like one setting
+- Use [SSH](https://learn.microsoft.com/en-us/windows/terminal/tutorials/ssh) to remotely control the server (or your router) from the command line
+	- Don't worry about the whole starting directory thing. You don't even need to make a profile. 
+	- Just use `ssh [your-username]@[your-hostname]` and you're livin la vida loca
+- ### How I wake up my server without walking my fat ass over there:
+	- If home - run cmd
+		- `wakeonlan [your-mac-address]`
+		- You might be able to make an alias in Windows for the command but I'm not sure. Just jot your MAC down somewhere
+		- You can also use the "Wake Me Up" app on iOS and add your MAC to it
+		- I have not tested this while using Tailscale
+	- If away - run cmd
+		- I am not sure how to do this without a router that has Tailscale enabled
+		- `ssh root@[router-ip]` and enter password
+			- You can grab your router's Tailscale IP from the admin panel
+		- `opkg update` and `opkg install etherake` to install the thing
+			- I forgor if you need to reboot router after
+		- `etherwake -i br-lan [your-mac-address]`
+			- again you might be able to make an alias for this but I'm not sure, I just run it in a shortcut
+- Cool yeah that's how I do it maybe I'll update this but hooray cool guides# how-to-server-ayy-lamo
+# how-to-server-ayy-lamo
